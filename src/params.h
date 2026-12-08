@@ -3,7 +3,7 @@
 // The parameter order is the index the MPC sees and must never change: phase 1 is 0..82; later
 // phases append. Choice lists may only grow at the end (projects store choices as plain indices).
 //
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 

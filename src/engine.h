@@ -13,7 +13,7 @@
 // A Freq, B Freq, A PW, B PW, Cutoff and Amp is added every sample (cross-mod / FM / AM); all other
 // sources are evaluated every control tick (≤ 16 samples) and ramped.
 //
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 

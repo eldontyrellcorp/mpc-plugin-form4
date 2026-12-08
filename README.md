@@ -142,8 +142,8 @@ orientation only; the MPC is much slower. The reading from the MPC's CPU meter i
 ## Build and test
 
 ```
-cd ../mpc-plugin-builder-sdk && python3 tools/build.py ../plugin-form4
-cd ../plugin-form4 && ./tests/run.sh
+python3 tools/build.py      # the SDK's build, then LICENSE into the plugin folder
+./tests/run.sh
 ```
 
 `tests/run.sh` builds `tests/preset_render.cpp` and does the following:
@@ -175,4 +175,7 @@ Enhancements (Beta) → Enable Enhancements and External Plugin Support).
 - `src/params.h`: parameter indices (permanent) and choice lists.
 - `src/envelope.h`, `src/arp.h`: from Chimera, adapted.
 
-Licence: MIT (see LICENSE).
+## Licence
+
+GPL-3.0 (see [LICENSE](LICENSE)). All code is original to this project; the SDK framework (`math.h`,
+`noise.h`, `smoother.h`) is used under its MIT licence, which is compatible with the GPL.

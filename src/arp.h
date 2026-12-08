@@ -13,7 +13,7 @@
 // chunk; fire() calls on(note, velocity, key) / off(note). `key` is the held key the note came
 // from (poly aftertouch on that key accents the note).
 //
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 

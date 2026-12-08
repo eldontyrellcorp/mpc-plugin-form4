@@ -17,7 +17,7 @@
 // The player is driven like the arpeggiator: the plugin cuts render chunks at samplesToEvent()
 // and calls fire(play, release) at the start of each chunk.
 //
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 

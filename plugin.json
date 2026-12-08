@@ -13,5 +13,5 @@
   "description": "Form-4: a four-voice (up to 8) analogue-style polysynth. Two oscillators with mixable saw/pulse/tri, hard sync and Lo Freq, noise, filter feedback with drive, a 4-pole ladder with bass compensation, two ADSRs, a two-bus (wheel / direct) modulation section with poly aftertouch, Vintage voice instability, unison, chord memory, an arpeggiator and a 64-step polyphonic sequencer; 65 programs.",
   "author": "Stephane Schmitz",
   "url": "https://github.com/eldontyrellcorp/mpc-plugin-form4",
-  "license": "MIT"
+  "license": "GPL-3.0-only"
 }
