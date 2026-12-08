@@ -15,7 +15,9 @@ A page has 16 controls, one per Q-Link, in two bands of eight. Each band is two 
 under one section header, and each group is one Q-Link row (Bank Direction RowTopDown):
   band 1  left group = Q-Link row 1 (13-16), right group = row 2 (9-12)
   band 2  left group = row 3 (5-8),           right group = row 4 (1-4)
-The page buttons at the bottom show which page is up (the MPC's tabs switch pages).
+The strip at the bottom mirrors the MPC's 5 page buttons (BUTTONS): PLAY, OSC, FILTER, MOD, SEQ.
+A button holds 1-3 pages; pressing it again shows the next one, and the LED dots under it show
+which page is up. Each parameter is on one page only, except PERFORM.
 
 Needs Pillow. Format reference: docs/ui-reference.md of the MPC Plugin SDK.
 """
@@ -127,50 +129,80 @@ def vgrad(w, h, top, bottom):
 
 
 # ------------------------------------------------------------------------------------------ pages
-# (tab name, page button caption, [(group title, [4 parameter names or None])] × 4)
-def pages():
-    return [
-        ("PERFORM", "PERFORM", [
+# The page buttons under the screen and the pages each one holds, in order: pressing a button again
+# moves to its next page (fnKeySubIndex). A page: (tab name, [4 groups]); a group is (title, 4 names)
+# or None (an empty plate). Groups 1-4 = top left, top right, bottom left, bottom right = Q-Link rows
+# 1-4. Every parameter is on exactly one page, except PERFORM, which repeats the ones played most.
+BUTTONS = [
+    ("PLAY", [
+        ("PERFORM", [
             ("FILTER", ["Cutoff", "Resonance", "Filter Env", "Feedback"]),
-            ("PLAY", ["Glide", "Vintage", "LFO Rate", "Volume"]),
+            ("PLAY", ["Glide", "Vintage", "LFO Amount", "Volume"]),
+            ("ENVELOPES", ["Flt Decay", "Amp Attack", "Amp Decay", "Amp Release"]),
+            ("MODES", ["Arp", "Seq", "Chord", "Voice Mode"])]),
+        ("VOICE", [
             ("VOICES", ["Voice Mode", "Voices", "Uni Voices", "Uni Detune"]),
-            ("KEYS", ["Chord", "Bend Range", "AT Mode", "Arp"])]),
-        ("OSCILLATORS", "OSC", [
+            ("PLAYING", ["Glide", "Bend Range", "Chord", None]),
+            ("CHARACTER", ["Vintage", "Volume", None, None]),
+            None]),
+    ]),
+    ("OSC", [
+        ("OSCILLATORS", [
             ("OSCILLATOR A", ["A Freq", "A PW", "A Saw", "A Pulse"]),
             ("OSCILLATOR B", ["B Freq", "B Fine", "B PW", "B Lo Freq"]),
-            ("OSC B WAVES", ["B Saw", "B Tri", "B Pulse", "B Keyboard"]),
-            ("SYNC / MIXER", ["A Sync", "A Level", "B Level", "Noise"])]),
-        ("FILTER AND AMP", "FILT AMP", [
+            ("OSC A SYNC", ["A Sync", None, None, None]),
+            ("OSC B WAVES", ["B Saw", "B Tri", "B Pulse", "B Keyboard"])]),
+        ("MIXER", [
+            ("LEVELS", ["A Level", "B Level", "Noise", "Noise Type"]),
+            ("FEEDBACK", ["Feedback", None, None, None]),
+            None, None]),
+    ]),
+    ("FILTER", [
+        ("FILTER AMP", [
             ("FILTER", ["Cutoff", "Resonance", "Filter Env", "Key Track"]),
             ("FILTER ENVELOPE", ["Flt Attack", "Flt Decay", "Flt Sustain", "Flt Release"]),
-            ("CHARACTER", ["Feedback", "Noise Type", "Filter Vel", "Amp Vel"]),
+            ("VELOCITY", ["Filter Vel", "Amp Vel", None, None]),
             ("AMP ENVELOPE", ["Amp Attack", "Amp Decay", "Amp Sustain", "Amp Release"])]),
-        ("MODULATION", "MOD", [
+    ]),
+    ("MOD", [
+        ("SOURCES", [
             ("LFO", ["LFO Shape", "LFO Rate", "LFO Sync", "LFO Retrig"]),
-            ("SOURCE AMOUNTS", ["FEnv Amount", "OscB Amount", "LFO Amount", "AT Amount"]),
-            ("SOURCE BUS", ["FEnv Bus", "OscB Bus", "LFO Bus", "AT Mode"]),
-            ("PRESSURE", ["AT A Freq", "AT B Freq", "AT Cutoff", "AT Amp"])]),
-        ("BUS DESTINATIONS", "BUSES", [
+            ("SOURCE AMOUNTS", ["FEnv Amount", "OscB Amount", "LFO Amount", None]),
+            None,
+            ("SOURCE BUS", ["FEnv Bus", "OscB Bus", "LFO Bus", None])]),
+        ("BUSES", [
             ("WHEEL BUS", ["W A Freq", "W B Freq", "W A PW", "W B PW"]),
             ("WHEEL BUS", ["W Cutoff", "W Amp", "W LFO Rate", "W LFO Amt"]),
             ("DIRECT BUS", ["D A Freq", "D B Freq", "D A PW", "D B PW"]),
             ("DIRECT BUS", ["D Cutoff", "D Amp", "D LFO Rate", "D LFO Amt"])]),
-        ("EXPRESSION", "EXPRESS", [
-            ("PRESSURE", ["AT LFO Rate", "AT LFO Amt", "AT Amount", "AT Mode"]),
-            ("VELOCITY / WHEELS", ["Amp Vel", "Filter Vel", "Bend Range", "Glide"]),
-            ("VOICE", ["Voices", "Vintage", "Uni Detune", "Volume"]),
-            ("LFO", ["LFO Shape", "LFO Rate", "LFO Amount", "LFO Bus"])]),
-        ("ARPEGGIATOR", "ARP", [
+        ("PRESSURE", [
+            ("PRESSURE", ["AT Mode", "AT Amount", None, None]),
+            ("PRESSURE DESTINATIONS", ["AT A Freq", "AT B Freq", "AT Cutoff", "AT Amp"]),
+            None,
+            ("PRESSURE DESTINATIONS", ["AT LFO Rate", "AT LFO Amt", None, None])]),
+    ]),
+    ("SEQ", [
+        ("ARP", [
             ("ARPEGGIATOR", ["Arp", "Arp Mode", "Arp Rate", "Arp Hold"]),
             ("PATTERN", ["Arp Octaves", "Arp Repeats", "Arp Gate", "Arp Swing"]),
-            ("SOUND", ["Cutoff", "Resonance", "Filter Env", "Flt Decay"]),
-            ("CHORD", ["Chord", "Voice Mode", "Glide", "Volume"])]),
-        ("SEQUENCER", "SEQ", [
+            None, None]),
+        ("SEQUENCER", [
             ("SEQUENCER", ["Seq", "Seq Pattern", "Seq Mode", "Seq Rate"]),
-            ("PLAY", ["Seq Gate", "Seq Swing", "Seq Latch", "Seq Dest"]),
+            ("PLAY", ["Seq Gate", "Seq Swing", "Seq Latch", None]),
             ("RECORD", ["Seq Rec", "Seq Rest", "Seq Tie", "Seq Clear"]),
-            ("MODULATION / SOUND", ["Seq Depth", "Cutoff", "Resonance", "Filter Env"])]),
-    ]
+            ("MODULATION", ["Seq Dest", "Seq Depth", None, None])]),
+    ]),
+]
+
+
+def pages():
+    """Every page in button order: (tab name, button index, page index, pages on the button, groups)."""
+    out = []
+    for b, (_cap, plist) in enumerate(BUTTONS):
+        assert 1 <= len(plist) <= 8, "1-8 pages per button"
+        for k, (name, groups) in enumerate(plist):
+            out.append((name, b, k, len(plist), groups))
+    return out
 
 
 PROGRAM_QLINKS = ["Cutoff", "Resonance", "Filter Env", "Feedback", "Glide", "Vintage", "LFO Rate", "Volume",
@@ -232,8 +264,8 @@ def panel_texture():
     return img.copy()
 
 
-def page_background(tab_i, P):
-    tab_name, _cap, groups = P[tab_i]
+def page_background(page):
+    tab_name, b, k, nk, groups = page
     img = panel_texture().resize((W * SS, H * SS), Image.NEAREST)
     d = ImageDraw.Draw(img)
 
@@ -241,12 +273,19 @@ def page_background(tab_i, P):
     d.line(((CHEEK + 10) * SS, (HEAD_H - 2) * SS, (W - CHEEK - 10) * SS, (HEAD_H - 2) * SS), fill=SILK_DIM, width=SS)
     text(d, (CHEEK + 14, HEAD_H / 2 - 1), "FORM-4", 30, SILK, anchor="lm", spacing=4.0)
     text(d, (CHEEK + 172, HEAD_H / 2 + 3), "FOUR VOICE ANALOGUE", 12.5, SILK_DIM, kind="medium", anchor="lm", spacing=2.2)
-    text(d, (W - CHEEK - 14, HEAD_H / 2), tab_name, 21, AMBER, anchor="rm", spacing=1.8)
-    text(d, (W - CHEEK - 14 - 14 * len(tab_name) - 40, HEAD_H / 2), "%d / %d" % (tab_i + 1, len(P)), 15, SILK_DIM,
-         kind="medium", anchor="rm")
+    btn = BUTTONS[b][0]
+    title = tab_name if tab_name == btn or nk == 1 else "%s  \u00b7  %s" % (btn, tab_name)
+    text(d, (W - CHEEK - 14, HEAD_H / 2), title, 21, AMBER, anchor="rm", spacing=1.8)
+    if nk > 1:
+        f = font(int(21 * SS))
+        tw = d.textlength(title, font=f) / SS + 1.8 * (len(title) - 1)
+        text(d, (W - CHEEK - 14 - tw - 22, HEAD_H / 2), "%d / %d" % (k + 1, nk), 15, SILK_DIM, kind="medium", anchor="rm")
 
     # --- groups: header line with title, recessed plate
-    for gi, (title, names) in enumerate(groups):
+    for gi, grp in enumerate(groups):
+        if grp is None:
+            continue
+        title, _names = grp
         band, side = divmod(gi, 2)
         x0 = CELL_X[4 * side] - 4
         x1 = CELL_X[4 * side + 3] + CELL_W + 4
@@ -377,16 +416,16 @@ def seg_images(on_path, off_path):
         down(img).save(path, optimize=True)
 
 
-def page_buttons(img, tab_i, P):
+def page_buttons(img, b_on, k_on):
     d = ImageDraw.Draw(img)
-    n = len(P)
+    n = len(BUTTONS)
     x0, x1 = CHEEK + 14, W - CHEEK - 14
     bw = (x1 - x0) / n
     d.line((x0 * SS, (MOD_Y - 6) * SS, x1 * SS, (MOD_Y - 6) * SS), fill=(60, 60, 64), width=SS)
-    for i, (_t, cap, _g) in enumerate(P):
+    for i, (cap, plist) in enumerate(BUTTONS):
         x = x0 + i * bw
-        on = i == tab_i
-        bx0, by0, bx1, by1 = x + 8, MOD_Y + 8, x + bw - 8, MOD_Y + 44
+        on = i == b_on
+        bx0, by0, bx1, by1 = x + 12, MOD_Y + 6, x + bw - 12, MOD_Y + 42
         rr(d, (bx0, by0 + 2, bx1, by1 + 2), 6, fill=(6, 6, 7))
         rr(d, (bx0, by0, bx1, by1), 6, fill=(78, 78, 82) if on else (52, 52, 56), outline=(84, 84, 90), width=1)
         lx, ly = (bx0 + bx1) / 2, by0 + 8
@@ -397,8 +436,16 @@ def page_buttons(img, tab_i, P):
             d = ImageDraw.Draw(img)
         d.rounded_rectangle(((lx - 10) * SS, (ly - 2.5) * SS, (lx + 10) * SS, (ly + 2.5) * SS), radius=2 * SS,
                             fill=(255, 120, 100) if on else LED_OFF)
-        text(d, ((bx0 + bx1) / 2, by1 - 11), cap, 13, SILK if on else SILK_DIM, anchor="mm", spacing=1.0)
-        text(d, ((bx0 + bx1) / 2, by1 + 15), str(i + 1), 11, SILK_DIM, kind="medium", anchor="mm")
+        text(d, ((bx0 + bx1) / 2, by1 - 11), cap, 14, SILK if on else SILK_DIM, anchor="mm", spacing=1.2)
+        # one LED dot per page on the button; the page on screen is lit
+        nk = len(plist)
+        if nk > 1:
+            for j in range(nk):
+                dx = (bx0 + bx1) / 2 + (j - (nk - 1) / 2) * 16
+                lit = on and j == k_on
+                dy = by1 + 13
+                d.ellipse(((dx - 3.5) * SS, (dy - 3.5) * SS, (dx + 3.5) * SS, (dy + 3.5) * SS),
+                          fill=(255, 110, 90) if lit else ((120, 50, 46) if on else LED_OFF))
 
 
 # ------------------------------------------------------------------------------------------ TUI JSON
@@ -512,18 +559,24 @@ def main():
         return "bi" if bipolar(n) else "uni"
 
     P = pages()
-    seen = set()
-    for _t, _c, groups in P:
+    where = {}
+    for tab_name, _b, _k, _nk, groups in P:
         assert len(groups) == 4
-        for _title, names in groups:
+        for grp in groups:
+            if grp is None:
+                continue
+            _title, names = grp
             assert len(names) == 4
             for n in names:
                 if n is None:
                     continue
                 if n not in index:
                     raise SystemExit("unknown parameter %r" % n)
-                seen.add(n)
-    missing = [p["name"] for p in plist if p["name"] not in seen]
+                if tab_name != "PERFORM":
+                    if n in where:
+                        raise SystemExit("%s is on %s and %s: only PERFORM repeats controls" % (n, where[n], tab_name))
+                    where[n] = tab_name
+    missing = [p["name"] for p in plist if p["name"] not in where]
     if missing:
         raise SystemExit("not on any page: %s" % ", ".join(missing))
     assert len(P) <= 32
@@ -577,12 +630,16 @@ def main():
         return kind
 
     tabs, qmaps, previews = [], [], []
-    for tab_i, (tab_name, _cap, groups) in enumerate(P):
-        bg = page_background(tab_i, P)
+    for tab_i, page in enumerate(P):
+        tab_name, b, sub, _nk, groups = page
+        bg = page_background(page)
         items = []
         qlinks = {q: -1 for q in range(1, 17)}
         children = []
-        for gi, (_title, names) in enumerate(groups):
+        for gi, grp in enumerate(groups):
+            if grp is None:
+                continue
+            _title, names = grp
             band, side = divmod(gi, 2)
             r = gi                                    # Q-Link row 1-4 = group order
             for c, n in enumerate(names):
@@ -595,7 +652,7 @@ def main():
                                       remap=[("Data", "Parameter %d" % index[n])], focus="Yes", invalid="Hide"))
                 qlinks[13 + c - 4 * r] = index[n]
                 items.append((k, n, rect))
-        page_buttons(bg, tab_i, P)
+        page_buttons(bg, b, sub)
         bg_name = "page_%02d.png" % (tab_i + 1)
         down(bg).convert("RGB").save(os.path.join(OUT, bg_name), optimize=True)
         children.insert(0, entry("panel", "Image", obj(("version", 2), ("imageType", "Regular"), ("colour", "0"), ("image", bg_name)),
@@ -610,9 +667,9 @@ def main():
             band, side = divmod(gi, 2)
             x = CELL_X[4 * side] - 6
             qbounds.append("%d %d %d %d" % (x, BAND_Y[band] + GROUP_HEAD - 4, 4 * CELL_W + 12, BAND_H - GROUP_HEAD + 8))
-        tabs.append(obj(("version", 1), ("tabName", tab_name), ("fnKeyIndex", tab_i), ("fnKeySubIndex", 0), ("componentDefinition", root),
+        tabs.append(obj(("version", 1), ("tabName", tab_name), ("fnKeyIndex", b), ("fnKeySubIndex", sub), ("componentDefinition", root),
                         ("qlinkBoundsData", qbounds)))
-        qmaps.append(obj(("Tab", tab_i + 1), ("SubTab", 1), ("Bank Direction", "RowTopDown"),
+        qmaps.append(obj(("Tab", b + 1), ("SubTab", sub + 1), ("Bank Direction", "RowTopDown"),
                          ("Q-Links", O([("Q-Link %d" % q, qlinks[q]) for q in range(1, 17)]))))
 
     defs["knob overlay"] = knob_overlay("Unipolar")
@@ -642,7 +699,7 @@ def make_previews(P, previews, pinfo):
     """Each page at the default values; the MPC's own text (Titillium) is approximated with Roboto."""
     strips = {k: Image.open(os.path.join(OUT, k + ".png")) for k in ("knob_uni", "knob_bi", "btn_on", "btn_off", "seg_on", "seg_off")}
     f = lambda s, k="bold": ImageFont.truetype(FONTS[k], s)
-    for tab_i, ((tab_name, _c, _g), items) in enumerate(zip(P, previews)):
+    for tab_i, ((tab_name, *_), items) in enumerate(zip(P, previews)):
         img = Image.open(os.path.join(OUT, "page_%02d.png" % (tab_i + 1))).convert("RGBA")
         d = ImageDraw.Draw(img)
         for kind, n, (x, y, w, h) in items:

@@ -123,7 +123,8 @@ grow at the end. Indices in `src/params.h`.
    re-read after a program change or project load so loading never triggers them. Recording
    happens on the audio thread; `saveExtraState` copies the User pattern under a version counter.
    Eight built-in patterns let programs carry a sequence.
-3. **Polish** (0.3.0, done): skin from `tools/make_skin.py` (8 pages; graphite panel, walnut
+3. **Polish** (0.3.0, done): skin from `tools/make_skin.py` (10 pages under 5 page buttons, each control on one page only
+   except PERFORM; graphite panel, walnut
    cheeks, silkscreen sections of four = Q-Link rows, film-strip knobs with an amber arc, LED
    buttons, LED selector lists for 2–4-way choices, amber windows with a menu for longer lists),
    65 programs from `tools/make_presets.py` levelled by `tests/balance.sh`.

@@ -29,9 +29,9 @@ affiliated with Sequential.
 
 | | |
 |---|---|
-| ![PERFORM: the controls played most](preview/01_PERFORM.png) | ![OSC: the two oscillators and the mixer](preview/02_OSCILLATORS.png) |
-| ![FILT AMP: the filter and the two envelopes](preview/03_FILTER_AND_AMP.png) | ![MOD: the LFO, the sources and their buses](preview/04_MODULATION.png) |
-| ![ARP: the arpeggiator](preview/07_ARPEGGIATOR.png) | ![SEQ: the step sequencer](preview/08_SEQUENCER.png) |
+| ![PLAY · PERFORM: the controls played most](preview/01_PERFORM.png) | ![OSC · OSCILLATORS](preview/03_OSCILLATORS.png) |
+| ![FILTER · FILTER AMP: the filter and the two envelopes](preview/05_FILTER_AMP.png) | ![MOD · SOURCES: the LFO, the source amounts and buses](preview/06_SOURCES.png) |
+| ![MOD · BUSES: the Wheel and Direct destinations](preview/07_BUSES.png) | ![SEQ · SEQUENCER: the step sequencer](preview/10_SEQUENCER.png) |
 
 Every page is in [`preview/`](preview/).
 
@@ -115,14 +115,26 @@ the hi-hat, sit 1–4 dB lower at the +6 dB Volume limit.
 
 ## Touch UI
 
-8 pages, drawn by `tools/make_skin.py`. Each page has two bands of eight controls. Each silkscreened
-section of four is one Q-Link row: top band left = row 1, top right = row 2, bottom left = row 3,
-bottom right = row 4.
+10 pages under the MPC's **five page buttons**, drawn by `tools/make_skin.py`. A button can hold
+several pages: press it again to step to the next one. The title shows the button, the page and its
+position (for example "MOD · PRESSURE · 3/3"), and LED dots under each button show how many pages it
+holds. Each page has two bands of eight controls. Each silkscreened section of four is one Q-Link
+row: top band left = row 1, top right = row 2, bottom left = row 3, bottom right = row 4.
+
+| Button | Pages (press again for the next) |
+|---|---|
+| **PLAY** | PERFORM (the controls played most: filter, glide, vintage, LFO amount, volume, envelope times, arp / seq / chord / voice mode) → VOICE (voice mode, voices, unison, glide, bend range, chord, vintage, volume) |
+| **OSC** | OSCILLATORS (Osc A with its sync, Osc B with Lo Freq and Keyboard, the wave switches) → MIXER (levels, noise and its type, feedback) |
+| **FILTER** | FILTER AMP (filter with key track, filter ADSR, velocity, amp ADSR) |
+| **MOD** | SOURCES (the LFO; each source's amount and bus) → BUSES (Wheel and Direct destinations) → PRESSURE (AT mode and amount, all six AT destinations) |
+| **SEQ** | ARP → SEQUENCER |
+
+Every control is on one page only, except PERFORM, which repeats the ones you play most so a sound
+can be played from one page. Pages with fewer than 16 controls leave the rest of their Q-Links
+unassigned rather than repeat controls from elsewhere.
 
 - **Controls**: knobs with an amber position arc; rubber buttons with LEDs for switches; LED lists
   for 2–4-way choices; amber windows for longer lists (turn the Q-Link, or double-tap for the list).
-- **Pages**: PERFORM, OSC, FILT AMP, MOD, BUSES (Wheel and Direct destination switches), EXPRESS
-  (pressure, velocity, voice, LFO), ARP, SEQ.
 - **Program-mode Q-Links**: Cutoff, Resonance, Filter Env, Feedback, Glide, Vintage, LFO Rate,
   Volume, Amp Attack, Amp Release, Flt Decay, LFO Amount, A PW, B Freq, Noise, Uni Detune.
 
