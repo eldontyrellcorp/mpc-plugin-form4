@@ -37,7 +37,7 @@ Every page is in [`preview/`](preview/).
 
 **Version 0.3.0 = phases 1–3**: the complete voice, the modulation section, unison, chord,
 vintage, the arpeggiator (phase 1); a 64-step polyphonic step sequencer (phase 2); a panel-style
-touch UI and 65 levelled programs (phase 3).
+touch UI and 105 levelled programs (phase 3; 40 more in 0.3.1).
 
 ## What works
 
@@ -107,11 +107,23 @@ touch UI and 65 levelled programs (phase 3).
 
 ## Programs
 
-65 programs in 11 categories: BA bass, LD lead, PD pad, KY keys, PL pluck, BR brass, ST strings,
-AR arpeggio, SQ sequence, FX, PC percussion, plus Init. They are defined in `tools/make_presets.py`.
-`tests/balance.sh` renders each one and levels its Volume to about the same loudness (−17 dB RMS
-on the loudest 300 ms, at least 3 dB of peak headroom). A few sparse arp and sequence programs, and
-the hi-hat, sit 1–4 dB lower at the +6 dB Volume limit.
+105 programs in 11 categories: BA bass (16), LD lead (14), PD pad (14), KY keys and PL pluck (14),
+BR brass and ST strings (10), AR arpeggio (10), SQ sequence (13), FX (8), PC percussion (5), plus
+Init. They are defined in `tools/make_presets.py`. Some show off particular features:
+
+- **BA Step Tapper**: Step mode, so each pad you hit plays the next step.
+- **SQ LFO Steps**, **SQ PW Steps** and **SQ Feedback Hit**: the sequencer drives the LFO rate,
+  the pulse width or the feedback while you hold a note.
+- **LD Tri Flute** and **LD Wah Press**: pressure gives vibrato or opens the filter.
+- **PD Fifth Drone**, **KY Major Stab** and **LD Octave Lead**: chord memory.
+
+`tests/balance.sh` renders each program and levels its Volume to about the same loudness (−17 dB
+RMS on the loudest 300 ms, at least 3 dB of peak headroom). Some programs sit lower:
+
+- **Short plucks and stabs** sit 2–6 dB lower, because they reach the 3 dB peak headroom first.
+- **A few sparse arp and sequence programs, and the hi-hat,** sit up to 4 dB lower: they are at the
+  +6 dB Volume limit.
+- **BA Step Tapper** plays one step per key, so the test chord under-measures it.
 
 ## Touch UI
 

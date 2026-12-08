@@ -293,6 +293,111 @@ P("PC Hat Tick").osc_a(level=0).osc_b(level=0).mix(noise=100, kind="Violet").fil
 P("PC Tom Zap").osc_b(saw=False, tri=True, level=100).osc_a(level=0).filt(20000, 0, 0).fenv(1, 250, 0, 200) \
     .src("FEnv", 45, "Direct").bus("Direct", ["B Freq"]).amp(1, 500, 0, 300)
 
+# ================================================================================== MORE (0.3.1: 40 programs)
+# Note: the sources on one bus share its destination switches. A program that sends two sources to
+# different destinations puts them on different buses.
+
+# --- bass (6)
+P("BA Round Tri").osc_a(level=0).osc_b(freq=-12, saw=False, tri=True, level=100).filt(900, 0, 10, "1/2") \
+    .amp(1, 600, 90, 120).voice("Unison", uni=2, detune=3, glide=40)
+P("BA Reese").voice("Unison", uni=4, detune=25, vintage=30).osc_b(fine=15).filt(600, 10, 15, "1/2") \
+    .fenv(5, 800, 60, 300).amp(1, 400, 100, 150)
+P("BA Velo Funk").osc_a(saw=False, pulse=True, pw=35).osc_b(freq=-12, level=50).filt(250, 30, 70, "1/2", 80) \
+    .fenv(1, 180, 0, 100).amp(1, 400, 60, 80, vel=60)
+P("BA Step Tapper").seq("Octave Bass", "Step", gate=70).osc_b(freq=-12, fine=3, level=70).filt(350, 35, 45, "1/2") \
+    .fenv(1, 220, 0, 120).amp(1, 350, 60, 100)
+P("BA Sync Press").voice("Unison", uni=2, detune=5).osc_a(sync=True, freq=5).osc_b(freq=-12, level=40) \
+    .filt(1400, 20, 25, "1/2").fenv(1, 400, 30, 150).amp(1, 500, 90, 100).at(60, ["A Freq"])
+P("BA Noise Punch").osc_b(freq=-12, level=70).mix(noise=30, kind="White").filt(200, 40, 60, "1/2", 50) \
+    .fenv(1, 120, 0, 80).amp(1, 350, 50, 80, vel=50)
+
+# --- lead (6)
+P("LD Saw Glide").voice("Unison", uni=3, detune=12, glide=120).osc_b(fine=-6).filt(2600, 25, 25) \
+    .fenv(1, 600, 50, 300).amp(2, 300, 100, 250).at(40, ["Cutoff"])
+P("LD Tri Flute").osc_a(level=0).osc_b(saw=False, tri=True, level=100).mix(noise=8, kind="Pink").filt(3000, 5, 0) \
+    .amp(40, 300, 100, 200).voice("Unison", uni=2, detune=4, glide=50).lfo("Sine", 5.0) \
+    .src("LFO", 15, "Direct").bus("Direct", ["A Freq", "B Freq"]).bus("Wheel", []).at(50, ["LFO Amt", "Cutoff"])
+P("LD Sync Scream").voice("Unison", uni=2, detune=8, glide=40).osc_a(sync=True, freq=12).osc_b(level=15) \
+    .mix(fb=30).filt(3000, 30, 20).fenv(1, 900, 30, 300).src("FEnv", 45, "Direct").bus("Direct", ["A Freq"]) \
+    .amp(1, 300, 100, 250)
+P("LD Octave Lead").voice(chord="Octave", voices=8, glide=30).osc_b(fine=6).filt(2200, 20, 30) \
+    .fenv(1, 500, 40, 250).amp(2, 300, 100, 250)
+P("LD Square Glide").voice("Unison", uni=2, detune=6, glide=80).osc_a(saw=False, pulse=True, pw=50) \
+    .osc_b(freq=12, saw=False, pulse=True, pw=50, level=40).filt(2800, 15, 15).amp(3, 300, 100, 200)
+P("LD Wah Press").voice("Unison", uni=2, detune=7).osc_a(pulse=True, pw=30).filt(300, 60, 10) \
+    .amp(5, 300, 100, 250).at(90, ["Cutoff"])
+
+# --- pad (6)
+P("PD Slow Sweep").osc_b(fine=7).filt(300, 25, 50).fenv(4000, 5000, 30, 4000).amp(2000, 2000, 100, 4000) \
+    .voice(voices=8, vintage=45)
+P("PD Pink Air").osc_b(fine=-8).mix(noise=25, kind="Pink").filt(900, 30, 20).lfo("Smooth Rnd", 0.3) \
+    .src("LFO", 40, "Direct").bus("Direct", ["Cutoff"]).bus("Wheel", []).amp(1200, 1500, 100, 3000).voice(voices=8)
+P("PD Pulse Choir").osc_a(saw=False, pulse=True, pw=15).osc_b(saw=False, pulse=True, pw=85, fine=6).filt(1300, 15, 15) \
+    .lfo("Triangle", 0.25).src("LFO", 45, "Direct").bus("Direct", ["A PW", "B PW"]).bus("Wheel", []) \
+    .amp(800, 1500, 100, 2500).voice(voices=8, vintage=40)
+P("PD Fifth Drone").voice(chord="Fifth", voices=8, vintage=70).osc_b(freq=-12, fine=4).filt(700, 20, 20) \
+    .fenv(2000, 3000, 50, 3000).amp(1500, 2000, 100, 3500)
+P("PD Shimmer").osc_a(saw=False, pulse=True, pw=30).osc_b(freq=12, saw=False, tri=True, level=60).filt(4000, 20, 10) \
+    .lfo("Sine", 6.0).src("LFO", 30, "Direct").bus("Direct", ["Amp"]).bus("Wheel", []).amp(600, 1500, 100, 2500) \
+    .voice(voices=8, vintage=30)
+P("PD Dark Unison").voice("Unison", uni=8, detune=20, vintage=50).osc_b(freq=-12).filt(350, 15, 25) \
+    .fenv(1500, 2000, 50, 2000).amp(1500, 1500, 100, 2500)
+
+# --- keys and plucks (6)
+P("KY Soft Poly").osc_b(fine=4).filt(800, 5, 35, "1/2", 60).fenv(1, 900, 20, 500).amp(1, 1800, 40, 500, vel=50) \
+    .voice(voices=8, vintage=25)
+P("KY Wurly Pulse").osc_a(saw=False, pulse=True, pw=30).osc_b(freq=12, saw=False, tri=True, level=30) \
+    .filt(1200, 10, 30, "1/2", 50).fenv(1, 600, 20, 300).amp(1, 1500, 30, 400, vel=60).lfo("Sine", 5.5) \
+    .src("LFO", 25, "Wheel").bus("Wheel", ["Amp"])
+P("KY Major Stab").voice(chord="Major", voices=8).osc_b(fine=7).filt(1000, 15, 50, vel=50).fenv(1, 280, 10, 200) \
+    .amp(1, 400, 0, 250)
+P("PL Pizzicato").osc_b(fine=3).filt(500, 10, 70, "Full", 60).fenv(1, 120, 0, 150).amp(1, 300, 0, 200, vel=60) \
+    .voice(voices=8)
+P("PL Koto Pulse").osc_a(saw=False, pulse=True, pw=15).osc_b(level=0).filt(1500, 30, 40, "1/2").fenv(1, 400, 0, 400) \
+    .src("FEnv", 10, "Direct").bus("Direct", ["A Freq"]).amp(1, 1200, 0, 800, vel=60)
+P("PL Sync Pluck").osc_a(sync=True, freq=12).osc_b(level=20).filt(4000, 10, 10).fenv(1, 350, 0, 300) \
+    .src("FEnv", 40, "Direct").bus("Direct", ["A Freq"]).amp(1, 500, 0, 400, vel=50)
+
+# --- brass and strings (4)
+P("BR Bright Horns").osc_b(fine=9).filt(900, 15, 60, vel=50).fenv(80, 500, 60, 300).amp(40, 500, 90, 300) \
+    .voice(vintage=35)
+P("BR Brass Swell").osc_b(fine=-7).filt(450, 10, 40).fenv(600, 1200, 60, 500).amp(400, 800, 100, 500) \
+    .at(55, ["Cutoff"]).voice(vintage=40)
+P("ST Slow Strings").osc_b(fine=11).filt(2500, 0, 10).amp(700, 1000, 100, 1800, vel=20).lfo("Triangle", 5.0) \
+    .src("LFO", 6, "Direct").bus("Direct", ["A Freq"]).bus("Wheel", []).voice(voices=8, vintage=70)
+P("ST Chamber Pulse").osc_a(saw=False, pulse=True, pw=40).osc_b(fine=8).filt(1600, 5, 15).amp(300, 800, 100, 1000) \
+    .lfo("Sine", 0.5).src("LFO", 25, "Direct").bus("Direct", ["A PW"]).bus("Wheel", []).voice(voices=8, vintage=50)
+
+# --- arpeggios (4)
+P("AR Up Saw 8ths").arp("Up", "1/8", 2, gate=45).osc_b(fine=5).filt(900, 25, 45).fenv(1, 250, 0, 200) \
+    .amp(1, 400, 20, 250)
+P("AR Down Triplet").arp("Down", "1/16T", 2, gate=40).osc_a(saw=False, pulse=True, pw=30).filt(1800, 30, 30) \
+    .fenv(1, 180, 0, 150).amp(1, 300, 20, 200)
+P("AR Random Bells").arp("Random", "1/16", 3, repeats=2, gate=35).osc_b(saw=False, tri=True, freq=19, level=0) \
+    .src("OscB", 30, "Direct").bus("Direct", ["A Freq"]).filt(5000, 0, 0).amp(1, 700, 0, 500)
+P("AR Latch Pad").arp("Up-Down", "1/16", 2, gate=70, hold="Latch").osc_b(fine=7).filt(1200, 20, 20) \
+    .fenv(200, 800, 50, 800).amp(30, 500, 80, 800).voice(voices=8)
+
+# --- sequences (5)
+P("SQ Stab Riff").seq("Stab Riff", gate=45).voice(voices=8).osc_b(fine=6).filt(1100, 20, 45).fenv(1, 220, 0, 150) \
+    .amp(1, 300, 30, 150)
+P("SQ Rise Lead").seq("Rise", "Continue", gate=80).voice("Unison", uni=2, detune=8).osc_a(sync=True, freq=7) \
+    .filt(2500, 20, 20).amp(2, 300, 100, 200)
+P("SQ LFO Steps").seq("Berlin", dest="LFO Rate", depth=60, latch=True).lfo("Square", 4.0).src("LFO", 50, "Direct") \
+    .bus("Direct", ["Cutoff"]).bus("Wheel", []).osc_a(pulse=True).filt(700, 45, 0).amp(5, 300, 100, 300)
+P("SQ PW Steps").seq("Minor Arp", dest="A PW", depth=100, latch=True).osc_a(saw=False, pulse=True, pw=50) \
+    .osc_b(fine=7, level=40).filt(2000, 15, 0).amp(5, 300, 100, 300)
+P("SQ Feedback Hit").seq("Offbeat", rate="1/8", dest="Feedback", depth=100, latch=True).osc_b(freq=-12) \
+    .filt(600, 30, 10).amp(5, 300, 100, 300).voice("Unison", uni=2, detune=6)
+
+# --- effects and percussion (3)
+P("FX Wind").osc_a(level=0).osc_b(level=0).mix(noise=100, kind="Pink").filt(600, 70, 0, "Off").lfo("Smooth Rnd", 0.2) \
+    .src("LFO", 60, "Direct").bus("Direct", ["Cutoff"]).bus("Wheel", []).amp(1500, 1000, 100, 2500)
+P("FX Bubbles").osc_b(saw=False, tri=True).filt(800, 85, 0).lfo("S&H", sync="1/16").src("LFO", 60, "Direct") \
+    .bus("Direct", ["Cutoff"]).bus("Wheel", []).amp(5, 300, 100, 400)
+P("PC Cowbell").osc_a(saw=False, pulse=True, pw=50).osc_b(freq=7, fine=-20, saw=False, pulse=True, pw=50, level=80) \
+    .filt(2500, 30, 0, "Full").amp(1, 250, 0, 200, vel=50).voice(vintage=0)
+
 # ================================================================================== INIT
 P("Init").voice(vintage=0).filt(20000, 0, 0).amp(1, 300, 100, 100).src("LFO", 0, "Wheel")
 

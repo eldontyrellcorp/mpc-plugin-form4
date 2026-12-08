@@ -304,7 +304,7 @@ private:
         info.name         = "Form-4";
         info.vendor       = "Stephane Schmitz";
         info.uniqueId     = MPC_FOURCC('S', 'z', 'p', 'm');   // == plugin.json "uid"
-        info.version      = 300;      // 0.3.0.0
+        info.version      = 301;      // 0.3.1.0
         info.isInstrument = true;
         info.numInputs    = 0;
         info.numOutputs   = 2;

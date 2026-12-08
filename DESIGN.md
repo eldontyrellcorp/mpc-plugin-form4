@@ -127,5 +127,5 @@ grow at the end. Indices in `src/params.h`.
    except PERFORM; graphite panel, walnut
    cheeks, silkscreen sections of four = Q-Link rows, film-strip knobs with an amber arc, LED
    buttons, LED selector lists for 2–4-way choices, amber windows with a menu for longer lists),
-   65 programs from `tools/make_presets.py` levelled by `tests/balance.sh`.
+   65 programs from `tools/make_presets.py` levelled by `tests/balance.sh` (0.3.1: 105).
    Still open: CPU reading on the MPC (its CPU meter; the tools cannot read it).
