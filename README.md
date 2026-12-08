@@ -4,10 +4,36 @@ A compact analogue-style polysynth for Akai MPC standalone hardware (MPC OS 3.10
 Stephane Schmitz, built with the MPC Plugin SDK. Instrument, 0 in / 2 out (mono voice summed to
 both), MIDI in. Manufacturer "Stephane Schmitz", name "Form-4", uid `Szpm`.
 
-Its feature set follows a modern four-voice analogue poly with a Pro-One-style panel: two
-oscillators per voice, feedback into a 4-pole ladder, two ADSRs, one LFO, a two-bus modulation
-section, poly aftertouch and a "vintage" control. Original code and programs; no maker's name,
-artwork or factory sounds. The plan and phases are in [DESIGN.md](DESIGN.md).
+Form-4 is modelled on the **Sequential Fourm** (2025), a four-voice analogue poly with a
+Pro-One-style panel. It has the Fourm's main features:
+
+- two oscillators per voice: saw and pulse on A with hard sync; saw, triangle and pulse on B with
+  Lo Freq;
+- noise and filter feedback with drive, into a 4-pole resonant low-pass filter with bass
+  compensation;
+- two ADSRs and one LFO;
+- a modulation section with a wheel bus and a direct bus. Its sources are the filter envelope,
+  Osc B, the LFO and poly aftertouch;
+- a Vintage control that makes the voices differ slightly, as analogue voices do;
+- unison, chord memory, an arpeggiator and a 64-step polyphonic sequencer.
+
+On the MPC, Form-4 adds up to 8 voices and built-in sequencer patterns.
+The original's multi-wave LFO, microtonal tunings and pedal settings are not modelled (see
+below).
+
+The DSP, the drawings, the lettering and the name are original: no Sequential code, patches or
+artwork are used. Sequential and Fourm are trademarks of Sequential LLC; this plug-in is not
+affiliated with Sequential.
+
+## Screens
+
+| | |
+|---|---|
+| ![PERFORM: the controls played most](preview/01_PERFORM.png) | ![OSC: the two oscillators and the mixer](preview/02_OSCILLATORS.png) |
+| ![FILT AMP: the filter and the two envelopes](preview/03_FILTER_AND_AMP.png) | ![MOD: the LFO, the sources and their buses](preview/04_MODULATION.png) |
+| ![ARP: the arpeggiator](preview/07_ARPEGGIATOR.png) | ![SEQ: the step sequencer](preview/08_SEQUENCER.png) |
+
+Every page is in [`preview/`](preview/).
 
 **Version 0.3.0 = phases 1–3**: the complete voice, the modulation section, unison, chord,
 vintage, the arpeggiator (phase 1); a 64-step polyphonic step sequencer (phase 2); a panel-style
