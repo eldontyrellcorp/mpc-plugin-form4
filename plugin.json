@@ -1,0 +1,17 @@
+{
+  "name": "Form-4",
+  "manufacturer": "Stephane Schmitz",
+  "version": "0.3.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Szpm",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/form-4-arm32.so",
+  "file64": "VST/form-4-arm64.so",
+  "description": "Form-4: a four-voice (up to 8) analogue-style polysynth. Two oscillators with mixable saw/pulse/tri, hard sync and Lo Freq, noise, filter feedback with drive, a 4-pole ladder with bass compensation, two ADSRs, a two-bus (wheel / direct) modulation section with poly aftertouch, Vintage voice instability, unison, chord memory, an arpeggiator and a 64-step polyphonic sequencer; 65 programs.",
+  "author": "Stephane Schmitz",
+  "url": "https://github.com/eldontyrellcorp/mpc-plugin-form4",
+  "license": "MIT"
+}

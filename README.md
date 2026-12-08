@@ -1,0 +1,152 @@
+# Form-4
+
+A compact analogue-style polysynth for Akai MPC standalone hardware (MPC OS 3.10.1 or later), by
+Stephane Schmitz, built with the MPC Plugin SDK. Instrument, 0 in / 2 out (mono voice summed to
+both), MIDI in. Manufacturer "Stephane Schmitz", name "Form-4", uid `Szpm`.
+
+Its feature set follows a modern four-voice analogue poly with a Pro-One-style panel: two
+oscillators per voice, feedback into a 4-pole ladder, two ADSRs, one LFO, a two-bus modulation
+section, poly aftertouch and a "vintage" control. Original code and programs; no maker's name,
+artwork or factory sounds. The plan and phases are in [DESIGN.md](DESIGN.md).
+
+**Version 0.3.0 = phases 1–3**: the complete voice, the modulation section, unison, chord,
+vintage, the arpeggiator (phase 1); a 64-step polyphonic step sequencer (phase 2); a panel-style
+touch UI and 65 levelled programs (phase 3).
+
+## What works
+
+- **Osc A**: Saw and Pulse switches (both at once is allowed), PW, Freq ±24 st, **Sync** (hard sync to Osc B).
+- **Osc B**: Saw, Tri and Pulse switches (any combination), PW, Freq ±24 st, Fine ±50 ct,
+  **Lo Freq** (6 octaves down: a per-voice LFO), **Keyboard** (off = fixed pitch, C3 + Freq).
+- **Mixer**: A Level, B Level, Noise (White / Pink / Violet).
+- **Feedback**: filter output → drive → filter input. Low settings fatten the sound, middle settings
+  growl, high settings break up.
+- **Filter**: 4-pole ladder, Cutoff, Resonance up to self-oscillation, with bass compensation.
+  Filter Env (bipolar), Key Track (Off, ¼, ½, Full), Filter Vel.
+- **Envelopes**: Flt and Amp ADSR (1 ms – 10 s), Amp Vel.
+- **LFO**: Triangle, Sine, Saw Up, Saw Down, Square, S&H, Smooth Rnd, Noise, DC. Rate 0.05–50 Hz or
+  LFO Sync to the MPC tempo (1/32 … 4 bars), LFO Retrig (restart on each note). Each voice has its own LFO.
+- **Modulation section**: three sources (FEnv, OscB, LFO), each with a bipolar Amount and a Bus.
+  - The **Wheel** bus is scaled by the mod wheel; the **Direct** bus is always on.
+  - Each bus has eight destination switches (`W …` / `D …`): A Freq, B Freq, A PW, B PW, Cutoff,
+    Amp, LFO Rate, LFO Amt. Osc B reaches the audio destinations every sample, so FM, cross-mod
+    and AM all work.
+  - **Aftertouch** (`AT Amount`) is always direct, with six switches: A Freq, B Freq, Cutoff, Amp,
+    LFO Rate, LFO Amt.
+  - `AT Mode` Poly reads the MPC pads' per-note pressure. Channel pressure from a keyboard still
+    reaches every voice.
+  - Routing a source to **LFO Amt** makes it the LFO's depth (e.g. AT → LFO Amt with LFO → A Freq
+    gives vibrato on pressure).
+  - By default the LFO (30 %) is on the Wheel bus to A and B Freq, so the mod wheel gives vibrato.
+- **Voices** 1–8 (4 by default). **Voice Mode** Poly / Unison (Uni Voices 2–8, Uni Detune).
+  Unison has last-note priority and returns legato to a held key.
+- **Chord** (chord memory): every key plays Octave, Fifth, Oct+5th, Major, Minor, Sus2, Sus4,
+  Maj7, Min7, Dom7 or Min9. Poly mode only; it also works with the arp.
+- **Glide** (polyphonic), **Bend Range** 1–12, sustain pedal (CC 64), mod wheel (CC 1).
+- **Vintage**: per-voice detune of each oscillator, slow pitch drift, cutoff offset and envelope
+  time scatter. 0 = identical voices.
+- **Arpeggiator**: Up, Down, Up-Down, Random, Played, Chord. Arp Rate 1/4 … 1/32 (with
+  triplets), in time with the MPC (on its grid when the transport runs). Octaves 1–3, Repeats 1–4,
+  Gate, Swing. Hold: Off / Latch (keys add to the set) / Relatch (a new chord replaces it).
+  Poly aftertouch on a held key accents that key's notes.
+
+## Step sequencer (SEQ page)
+
+- **Seq** on: the keys play the pattern instead of notes (it replaces the arpeggiator). The key you
+  hold transposes the pattern relative to its first note.
+- **Seq Pattern**: *User* (your recording) or a built-in pattern: Acid Line, Octave Bass, Minor Arp,
+  Chord Pulse, Berlin, Offbeat, Stab Riff, Rise.
+- **Seq Mode**:
+  - *Retrigger*: every new key restarts the pattern.
+  - *Continue*: new keys only transpose it.
+  - *One Shot*: plays the pattern once.
+  - *Step*: each key plays the next step.
+- **Seq Rate**, **Seq Gate**, **Seq Swing**. With the MPC transport running, the pattern starts on
+  the grid.
+- **Seq Latch**: the pattern keeps running after you release the keys.
+- **Seq Dest**:
+  - *Notes*: the pattern plays notes.
+  - *A Freq*, *B Freq*, *Cutoff*, *LFO Rate*, *A PW*, *B PW* or *Feedback*: the keys play normally
+    and the pattern's pitches modulate that destination. 1 semitone of the pattern = 1 semitone
+    (or 1/12 octave of LFO rate) at 100 % **Seq Depth**.
+- **Recording**:
+  1. Turn **Seq Rec** on. The User pattern is cleared, and the keys sound while you record.
+  2. Play one step per key or chord. Keys that start within 80 ms of each other become one step
+     (up to 4 notes). A key pressed while the previous key is still held makes a **glide** step: the
+     notes slide without retriggering, acid-style.
+  3. Flip **Seq Rest** or **Seq Tie** (either direction) to add a rest or a tie.
+  4. Turn **Seq Rec** off. Set **Seq Pattern** to *User* and turn **Seq** on to play it.
+  5. **Seq Clear** (any flip) empties the User pattern.
+- Up to 64 steps. The User pattern is saved with the MPC project.
+
+## Programs
+
+65 programs in 11 categories: BA bass, LD lead, PD pad, KY keys, PL pluck, BR brass, ST strings,
+AR arpeggio, SQ sequence, FX, PC percussion, plus Init. They are defined in `tools/make_presets.py`.
+`tests/balance.sh` renders each one and levels its Volume to about the same loudness (−17 dB RMS
+on the loudest 300 ms, at least 3 dB of peak headroom). A few sparse arp and sequence programs, and
+the hi-hat, sit 1–4 dB lower at the +6 dB Volume limit.
+
+## Touch UI
+
+8 pages, drawn by `tools/make_skin.py`. Each page has two bands of eight controls. Each silkscreened
+section of four is one Q-Link row: top band left = row 1, top right = row 2, bottom left = row 3,
+bottom right = row 4.
+
+- **Controls**: knobs with an amber position arc; rubber buttons with LEDs for switches; LED lists
+  for 2–4-way choices; amber windows for longer lists (turn the Q-Link, or double-tap for the list).
+- **Pages**: PERFORM, OSC, FILT AMP, MOD, BUSES (Wheel and Direct destination switches), EXPRESS
+  (pressure, velocity, voice, LFO), ARP, SEQ.
+- **Program-mode Q-Links**: Cutoff, Resonance, Filter Env, Feedback, Glide, Vintage, LFO Rate,
+  Volume, Amp Attack, Amp Release, Flt Decay, LFO Amount, A PW, B Freq, Noise, Uni Detune.
+
+The look is original. It uses no maker's name or artwork. `preview/` shows every page.
+
+## Not yet implemented
+
+- The hardware's LFO can mix several waves at once; here it plays one wave.
+- Microtonal tunings, pot modes and pedal assignments of the hardware are not modelled.
+
+## CPU
+
+Desktop (x86) measurements from `tests/run.sh`: 0.1–1.1 % of a core per program with the 4-note
+test chord; 8-voice chords and 8-voice unison are the most expensive. These numbers are for
+orientation only; the MPC is much slower. The reading from the MPC's CPU meter is still to be taken.
+
+## Build and test
+
+```
+cd ../mpc-plugin-builder-sdk && python3 tools/build.py ../plugin-form4
+cd ../plugin-form4 && ./tests/run.sh
+```
+
+`tests/run.sh` builds `tests/preset_render.cpp` and does the following:
+
+- renders every program, writing `build/tests/*.wav` and `build/levels.json`;
+- renders a sweep of extreme settings: resonance and feedback at 100, sync + FM, unison 8, noise
+  LFO, the arp and sequencer modes, and the sequencer driving modulation;
+- runs a recording test: records C4, Eb4, a rest, G4 then Bb4 as a glide step, and a tie, then
+  checks the project chunk and plays the pattern back;
+- fails on NaN, silence or clipping;
+- runs the SDK's host simulator.
+
+`tests/balance.sh` levels the programs. After changing the parameters, run
+`python3 tools/make_skin.py` (needs Pillow) to redraw the skin.
+
+## Install
+
+Copy `build/Stephane Schmitz - VST - Form-4/` into a folder named `VST2 Plugins` on a drive the MPC
+uses. The MPC needs MPC OS 3.10.1 or later, with External plugins enabled (Preferences →
+Enhancements (Beta) → Enable Enhancements and External Plugin Support).
+
+## Files
+
+- `src/Form4.cpp`: parameters, MIDI, voice allocation, unison / chord, arp and sequencer hookup.
+- `src/seq.h`: the step sequencer (pattern data, built-in patterns, recorder, player).
+- `src/presets_gen.h`: the programs, generated by `tools/make_presets.py`.
+- `skins/`, `preview/`: the touch UI, generated by `tools/make_skin.py`.
+- `src/engine.h`: the voice (oscillators with polyBLEP, noise, feedback, ladder, VCA, LFO, modulation).
+- `src/params.h`: parameter indices (permanent) and choice lists.
+- `src/envelope.h`, `src/arp.h`: from Chimera, adapted.
+
+Licence: MIT (see LICENSE).
